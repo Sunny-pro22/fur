@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import ProductCard from '../components/ProductCard.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx';
-import { PRODUCTS } from '../data/products.js';
+import { useProducts } from '../hooks/useProducts.js';
 import { waLink } from '../data/config.js';
 
 export default function Collection() {
+  const { products, loading, error, reload } = useProducts();
   const [filter, setFilter] = useState('All');
-  const categories = ['All', ...new Set(PRODUCTS.map((p) => p.category))];
-  const shown = filter === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
+
+  const categories = useMemo(
+    () => ['All', ...new Set(products.map((p) => p.category))],
+    [products]
+  );
+  const shown = filter === 'All' ? products : products.filter((p) => p.category === filter);
 
   return (
     <>
@@ -19,24 +24,47 @@ export default function Collection() {
           sub="A curated selection of our most-loved designs — available in your choice of hardwood and upholstery."
         />
 
-        <div className="filters">
-          {categories.map((c) => (
-            <button
-              key={c}
-              className={`filter ${filter === c ? 'filter--active' : ''}`}
-              onClick={() => setFilter(c)}
-            >
-              {c}
+        {error ? (
+          <div className="error-box">
+            <strong>Could not load products.</strong>
+            <p style={{ marginTop: 8, fontSize: '0.85rem' }}>{error.message}</p>
+            <button className="btn btn--ghost" onClick={reload} style={{ marginTop: 12 }}>
+              Retry
             </button>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <>
+            <div className="filters">
+              {categories.map((c) => (
+                <button
+                  key={c}
+                  className={`filter ${filter === c ? 'filter--active' : ''}`}
+                  onClick={() => setFilter(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
 
-        <div className="grid">
-          {shown.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+            {loading ? (
+              <div className="loading-row">Loading collection…</div>
+            ) : shown.length === 0 ? (
+              <div className="empty-row">
+                No pieces in this category yet.
+                {/* Debug line — remove once working */}
+                <div style={{ fontSize: '0.75rem', marginTop: 6, opacity: 0.6 }}>
+                  (DB returned {products.length} products)
+                </div>
+              </div>
+            ) : (
+              <div className="grid">
+                {shown.map((p) => <ProductCard key={p.id} product={p} />)}
+              </div>
+            )}
+          </>
+        )}
       </section>
 
-      {/* Bespoke CTA band */}
       <section className="bespoke">
         <div className="bespoke__inner">
           <div>

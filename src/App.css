@@ -182,3 +182,57 @@
     border-right-color: var(--border);
   }
 }
+
+/* ============================================================
+   LAYOUT LOCK — stop scrolling past the footer
+   ============================================================ */
+
+/* 1. Root: no phantom height, no horizontal bleed */
+html {
+  height: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+/* 2. Neutralize framework mount points (React #root, Vue #app, Next #__next)
+      If these carry `min-height: 100vh` somewhere else, total page height
+      becomes 200vh and you scroll past the real footer into empty space.
+      `display: contents` makes the wrapper transparent to layout. */
+#root,
+#app,
+#__next {
+  min-height: 0;
+  display: contents;
+}
+
+/* 3. App shell — use dvh, not vh, so mobile browser chrome doesn't
+      add phantom scroll height */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;   /* dynamic viewport: what's actually visible */
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  flex: 1 0 auto;       /* grow, never shrink, use natural basis */
+  min-height: 0;
+}
+
+.footer {
+  flex-shrink: 0;       /* footer never compresses */
+  margin: 0;            /* no trailing gap below footer */
+}
+
+/* 4. Empty portal target must not reserve space */
+#modal-root:empty {
+  display: none;
+}

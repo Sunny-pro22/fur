@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import WhatsAppIcon from './WhatsAppIcon.jsx';
 import { waLink } from '../data/config.js';
@@ -7,6 +7,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 const LINKS = [
   { label: 'Home',       to: '/' },
   { label: 'Collection', to: '/collection' },
+  { label: 'Past Works', to: '/works' },
   { label: 'Heritage',   to: '/heritage' },
   { label: 'Contact',    to: '/contact' },
 ];
@@ -29,7 +30,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
       <div className="nav__inner">
         <Link to="/" className="nav__brand">
-          <span className="nav__brand-mark">M</span>
+          <span className="nav__brand-mark">K</span>
           <span className="nav__brand-text">
             KJL FURNITURES
             <small>EST. 1986</small>
@@ -45,7 +46,6 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__actions">
-          {/* Theme toggle */}
           <button
             className="theme-toggle"
             onClick={toggleTheme}
@@ -65,9 +65,8 @@ export default function Navbar() {
 
           <a
             className="nav__wa"
-            href={waLink('Hello Maison Aurum, I would like to enquire about your furniture.')}
-            target="_blank"
-            rel="noreferrer"
+            href={waLink('Hello KJL Furnitures, I would like to enquire about your furniture.')}
+            target="_blank" rel="noreferrer"
           >
             <WhatsAppIcon size={16} />
             <span>WhatsApp</span>

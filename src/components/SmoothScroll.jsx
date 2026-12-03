@@ -1,46 +1,33 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-
-const SmoothScrollContext = createContext(null);
-export const useSmoothScroll = () => useContext(SmoothScrollContext);
+// SmoothScroll.jsx
+import React, { useEffect } from 'react';
+import Lenis from 'lenis';
 
 export default function SmoothScroll({ children }) {
-  const containerRef = useRef(null);
-  const [scroll, setScroll] = useState(null);
-  const location = useLocation();
-
   useEffect(() => {
-    if (!containerRef.current) return;
-    let instance;
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+    });
 
-    (async () => {
-      const LocomotiveScroll = (await import('locomotive-scroll')).default;
+    // Expose for anchor links, "scroll to top" buttons, etc.
+    window.__lenis = lenis;
 
-      instance = new LocomotiveScroll({
-        el: containerRef.current,
-        smooth: true,
-        lerp: 0.075,
-        multiplier: 1,
-        class: 'is-inview',
-        smartphone: { smooth: false },
-        tablet: { smooth: false },
-      });
-
-      setScroll(instance);
-      instance.scrollTo(0, { duration: 0 });
-    })();
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
 
     return () => {
-      setScroll(null);
-      if (instance) instance.destroy();
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      if (window.__lenis === lenis) window.__lenis = null;
     };
-  }, [location.pathname]);
+  }, []);
 
-  return (
-    <SmoothScrollContext.Provider value={scroll}>
-      <div ref={containerRef} data-scroll-container>
-        {children}
-      </div>
-    </SmoothScrollContext.Provider>
-  );
+  return <>{children}</>;
 }

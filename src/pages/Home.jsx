@@ -1,15 +1,14 @@
-import React, { useState } from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
-import ChairScene from '../components/three/ChairScene.jsx';
+import HeroShowcase from '../components/HeroShowcase.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx';
-import { FABRIC_SWATCHES, WOOD_COLOR } from '../data/swatches.js';
-import { PRODUCTS } from '../data/products.js';
+import { useProducts } from '../hooks/useProducts.js';
+import { useWorks } from '../hooks/useWorks.js';
 import { TESTIMONIALS } from '../data/testimonials.js';
 import { JOURNAL } from '../data/journal.js';
 import { waLink } from '../data/config.js';
-import { useTheme } from '../context/ThemeContext.jsx';
 
 const CATEGORIES = [
   { name: 'Living',   count: '48 pieces', image: 'https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=900&q=80' },
@@ -22,13 +21,14 @@ const PROCESS = [
   { step: '01', title: 'Consultation', text: 'A private conversation to understand your space, your taste, and your story.' },
   { step: '02', title: 'Design',       text: 'Hand-drawn plans and material boards, refined with you until every line feels right.' },
   { step: '03', title: 'Craft',        text: 'Built by a single master craftsman over 8–14 weeks. Every joint signed by its maker.' },
-  { step: '04', title: 'Delivery',     text: 'White-glove, fully insured delivery to any address in 68 countries.' },
+  { step: '04', title: 'Delivery',     text: 'White-glove, fully insured delivery to any address in India.' },
 ];
 
 export default function Home() {
-  const [fabric, setFabric] = useState(FABRIC_SWATCHES[0]);
-  const { theme } = useTheme();
-  const featured = PRODUCTS.slice(0, 8);
+  const { products, loading } = useProducts();
+  const { works } = useWorks();
+  const featured = products.slice(0, 8);
+  const featuredWorks = works.filter((w) => w.featured).slice(0, 3);
 
   return (
     <>
@@ -55,7 +55,7 @@ export default function Home() {
             <div className="hero__cta">
               <Link to="/collection" className="btn btn--solid">Explore the Collection</Link>
               <a
-                href={waLink('Hi! I would like a private consultation with Maison Aurum.')}
+                href={waLink('Hi! I would like a private consultation with KJL Furnitures.')}
                 target="_blank" rel="noreferrer" className="btn btn--ghost"
               >
                 Book a Consultation
@@ -65,33 +65,14 @@ export default function Home() {
             <div className="hero__stats">
               <div><strong>40</strong><span>Years of craft</span></div>
               <div className="hero__stats-div" />
-              <div><strong>68</strong><span>Countries served</span></div>
+              <div><strong>68</strong><span>Cities served</span></div>
               <div className="hero__stats-div" />
               <div><strong>100%</strong><span>Hand finished</span></div>
             </div>
           </div>
 
           <div className="hero__stage">
-            <div className="hero__badge">Drag to rotate</div>
-            <div className="hero__canvas">
-              <ChairScene fabricColor={fabric.color} woodColor={WOOD_COLOR} theme={theme} />
-            </div>
-
-            <div className="hero__swatches">
-              <span className="hero__swatches-label">Upholstery</span>
-              <div className="swatch-row">
-                {FABRIC_SWATCHES.map((s) => (
-                  <button
-                    key={s.name}
-                    className={`swatch ${fabric.name === s.name ? 'swatch--active' : ''}`}
-                    style={{ background: s.color }}
-                    title={s.name}
-                    onClick={() => setFabric(s)}
-                  />
-                ))}
-              </div>
-              <span className="hero__fabric-name">{fabric.name}</span>
-            </div>
+            <HeroShowcase products={products} />
           </div>
         </div>
 
@@ -99,8 +80,8 @@ export default function Home() {
           <div className="marquee-track">
             {[...Array(2)].map((_, k) => (
               <span key={k} className="marquee-group">
-                <i>◆</i> Made in Italy <i>◆</i> Solid Walnut &amp; Oak <i>◆</i> Lifetime Warranty
-                <i>◆</i> Free Global Shipping <i>◆</i> Bespoke Sizing <i>◆</i> Master Craftsmen
+                <i>◆</i> Made in India <i>◆</i> Solid Walnut &amp; Oak <i>◆</i> Lifetime Warranty
+                <i>◆</i> Free Pan-India Shipping <i>◆</i> Bespoke Sizing <i>◆</i> Master Craftsmen
               </span>
             ))}
           </div>
@@ -149,15 +130,47 @@ export default function Home() {
           title={<>Pieces worth <em>passing down.</em></>}
           sub="A curated selection of our most-loved designs — available in your choice of hardwood and upholstery."
         />
-        <div className="grid">
-          {featured.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+        {loading ? (
+          <div className="loading-row">Loading collection…</div>
+        ) : (
+          <div className="grid">
+            {featured.map((p) => <ProductCard key={p.id} product={p} />)}
+          </div>
+        )}
         <div className="collection__more">
           <Link to="/collection" className="btn btn--solid">View Full Collection</Link>
         </div>
       </section>
 
-      {/* ============ PROCESS / CRAFT ============ */}
+      {/* ============ FEATURED WORKS ============ */}
+      {featuredWorks.length > 0 && (
+        <section className="works-section">
+          <SectionHeader
+            eyebrow="Past Works"
+            title={<>Recent <em>commissions.</em></>}
+            sub="A glimpse at the spaces we've had the privilege to furnish."
+          />
+          <div className="works-grid">
+            {featuredWorks.map((w) => (
+              <Link to="/works" key={w.id} className="work-card">
+                <div className="work-card__img">
+                  <img src={w.cover_image_url} alt={w.title} loading="lazy" />
+                </div>
+                <div className="work-card__body">
+                  <span className="work-card__cat">{w.category}</span>
+                  <h3>{w.title}</h3>
+                  {w.client && <p className="work-card__client">{w.client}</p>}
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="collection__more">
+            <Link to="/works" className="btn btn--ghost">View All Works</Link>
+          </div>
+        </section>
+      )}
+
+      {/* ============ PROCESS ============ */}
       <section className="process">
         <div className="process__inner">
           <div className="process__left">
@@ -165,7 +178,7 @@ export default function Home() {
               align="left"
               eyebrow="The Atelier"
               title={<>From sketch to <em>signature.</em></>}
-              sub="Every Maison Aurum piece passes through four careful stages. Nothing is rushed; nothing is outsourced."
+              sub="Every piece passes through four careful stages. Nothing is rushed; nothing is outsourced."
             />
             <a
               href={waLink('I would like to commission a bespoke piece.')}
@@ -188,22 +201,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ STATS BAND ============ */}
+      {/* ============ STATS ============ */}
       <section className="stats-band">
         <div className="stats-band__inner">
           <div><strong>40</strong><span>Years of craft</span></div>
           <div><strong>12,000+</strong><span>Pieces delivered</span></div>
-          <div><strong>68</strong><span>Countries served</span></div>
+          <div><strong>68</strong><span>Cities served</span></div>
           <div><strong>120</strong><span>Master artisans</span></div>
         </div>
       </section>
 
       {/* ============ TESTIMONIALS ============ */}
       <section className="testimonials">
-        <SectionHeader
-          eyebrow="Voices"
-          title={<>What our clients <em>say.</em></>}
-        />
+        <SectionHeader eyebrow="Voices" title={<>What our clients <em>say.</em></>} />
         <div className="testimonials__grid">
           {TESTIMONIALS.map((t, i) => (
             <div className="testimonial" key={i}>
@@ -220,10 +230,7 @@ export default function Home() {
 
       {/* ============ JOURNAL ============ */}
       <section className="journal">
-        <SectionHeader
-          eyebrow="The Journal"
-          title={<>Stories from the <em>atelier.</em></>}
-        />
+        <SectionHeader eyebrow="The Journal" title={<>Stories from the <em>atelier.</em></>} />
         <div className="journal__grid">
           {JOURNAL.map((j, i) => (
             <article className="journal-card" key={i}>
@@ -233,9 +240,7 @@ export default function Home() {
               </div>
               <div className="journal-card__body">
                 <div className="journal-card__meta">
-                  <span>{j.date}</span>
-                  <span>·</span>
-                  <span>{j.read}</span>
+                  <span>{j.date}</span><span>·</span><span>{j.read}</span>
                 </div>
                 <h3>{j.title}</h3>
                 <span className="journal-card__cta">Read article →</span>
@@ -253,7 +258,7 @@ export default function Home() {
               <span className="eyebrow__line" />
               The Letter
             </div>
-            <h2>Slow news from Florence.</h2>
+            <h2>Slow news from the atelier.</h2>
             <p>New collections, workshop stories, and a private preview invitation — once a month, never more.</p>
           </div>
           <form
