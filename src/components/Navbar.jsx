@@ -6,7 +6,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 
 // 👇 IMPORT YOUR LOGO IMAGE HERE
 // Make sure your image is saved at: src/assets/logo.png
-import logo from '../../furlogo.png';
+import logo from '../../flogo.png';
 
 const LINKS = [
   { label: 'Home',       to: '/' },
@@ -57,7 +57,7 @@ export default function Navbar() {
 
         {/* ACTIONS (Theme, WhatsApp, Mobile Menu) */}
         <div className="nav__actions">
-          <button
+          {/* <button
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
@@ -72,7 +72,7 @@ export default function Navbar() {
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
-          </button>
+          </button> */}
 
           <a
             className="nav__wa"

@@ -1,17 +1,17 @@
 export const TESTIMONIALS = [
   {
-    quote: 'Every piece feels like it will outlive me — and I love that. The Sovereign Lounge is now the soul of our living room.',
-    name: 'Elena Rossi',
-    role: 'Interior Designer · Milano',
+    quote: 'The quality is really amazing. Our new sofa has completely changed how our living room looks. You can tell how much care they put into every detail.',
+    name: 'Priya Sharma',
+    role: 'Homeowner · Mumbai',
   },
   {
-    quote: 'I flew to Florence to see the atelier. What I saw matched what arrived at my door — impeccably, three weeks later.',
-    name: 'James Whitfield',
-    role: 'Collector · London',
+    quote: 'I visited their Navi Mumbai workshop to order a custom dining table. They understood exactly what I wanted. The delivery to Pune was on time and the finish is perfect.',
+    name: 'Rohan Mehta',
+    role: 'Architect · Pune',
   },
   {
-    quote: 'We furnished an entire villa with Maison Aurum. Three years on, not a single joint has loosened. Extraordinary.',
-    name: 'Sofia & Marco Bianchi',
-    role: 'Private Clients · Como',
+    quote: 'We bought furniture for our entire villa from them. After three years and many monsoons, the wood still looks brand new. Very happy with the service and build.',
+    name: 'Anjali & Vikram Desai',
+    role: 'Private Clients · Alibaug',
   },
 ];

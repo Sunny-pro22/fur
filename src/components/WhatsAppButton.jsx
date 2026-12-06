@@ -13,7 +13,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href={waLink('Hello Maison Aurum! I would like to know more about your furniture.')}
+      href={waLink('Hello KjlFurntiure! I would like to know more about your furniture.')}
       target="_blank"
       rel="noreferrer"
       className={`wa-float ${pulse ? 'wa-float--pulse' : ''}`}
