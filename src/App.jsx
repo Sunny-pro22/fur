@@ -23,6 +23,7 @@ import AdminProductForm from './pages/admin/ProductForm.jsx';
 import AdminWorks from './pages/admin/Works.jsx';
 import AdminWorkForm from './pages/admin/WorkForm.jsx';
 
+import './styles/theme-sienna.css'; // ← add this line
 function PublicLayout() {
   return (
     <div className="app">

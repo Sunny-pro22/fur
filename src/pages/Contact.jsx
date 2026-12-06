@@ -34,7 +34,7 @@ export default function Contact() {
           </div>
           <div className="contact__card contact__card--info">
             <h3>Visit the atelier</h3>
-            <p>Via dei Artigiani 12<br />50122 Firenze, Italia</p>
+            <p>Digha Gaon Navi Mumbai<br />400708</p>
             <p className="contact__meta">By appointment only</p>
           </div>
         </div>

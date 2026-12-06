@@ -1,11 +1,13 @@
-﻿import React from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
 import HeroShowcase from '../components/HeroShowcase.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx';
 import { useProducts } from '../hooks/useProducts.js';
 import { useWorks } from '../hooks/useWorks.js';
+import { useReveal } from '../hooks/useReveal.js';
 import { TESTIMONIALS } from '../data/testimonials.js';
 import { JOURNAL } from '../data/journal.js';
 import { waLink } from '../data/config.js';
@@ -30,29 +32,46 @@ export default function Home() {
   const featured = products.slice(0, 8);
   const featuredWorks = works.filter((w) => w.featured).slice(0, 3);
 
+  /* Scroll-reveal for every [data-reveal] element */
+  useReveal();
+
+  /* Hero copy entrance (independent of HeroShowcase) */
+  const heroCopyRef = useRef(null);
+  useEffect(() => {
+    if (!heroCopyRef.current) return;
+    const tl = gsap.timeline({ delay: 0.35 });
+    const els = heroCopyRef.current.querySelectorAll('[data-hero]');
+    tl.fromTo(
+      els,
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' }
+    );
+    return () => tl.kill();
+  }, []);
+
   return (
     <>
       {/* ============ HERO ============ */}
       <section className="hero">
         <div className="hero__glow" />
         <div className="hero__inner">
-          <div className="hero__copy">
-            <div className="eyebrow">
+          <div className="hero__copy" ref={heroCopyRef}>
+            <div className="eyebrow" data-hero>
               <span className="eyebrow__line" />
               Handcrafted since 1986
             </div>
-            <h1 className="hero__title">
+            <h1 className="hero__title" data-hero>
               Furniture that
               <br />
               outlives <em>trends.</em>
             </h1>
-            <p className="hero__sub">
+            <p className="hero__sub" data-hero>
               Four decades of obsessive craftsmanship. Every curve, joint and stitch
               is finished by hand in our atelier — then delivered to your door,
               anywhere in the world.
             </p>
 
-            <div className="hero__cta">
+            <div className="hero__cta" data-hero>
               <Link to="/collection" className="btn btn--solid">Explore the Collection</Link>
               <a
                 href={waLink('Hi! I would like a private consultation with KJL Furnitures.')}
@@ -62,7 +81,7 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="hero__stats">
+            <div className="hero__stats" data-hero>
               <div><strong>40</strong><span>Years of craft</span></div>
               <div className="hero__stats-div" />
               <div><strong>68</strong><span>Cities served</span></div>
@@ -90,7 +109,7 @@ export default function Home() {
 
       {/* ============ PRESS ============ */}
       <section className="press">
-        <div className="press__inner">
+        <div className="press__inner" data-reveal>
           <span className="press__label">As featured in</span>
           <div className="press__logos">
             <span>ARCHITECTURAL DIGEST</span>
@@ -104,14 +123,22 @@ export default function Home() {
 
       {/* ============ CATEGORIES ============ */}
       <section className="categories">
-        <SectionHeader
-          eyebrow="Shop by room"
-          title={<>Rooms <em>we love.</em></>}
-          sub="Four collections, one philosophy — pieces built to be inherited."
-        />
+        <div data-reveal>
+          <SectionHeader
+            eyebrow="Shop by room"
+            title={<>Rooms <em>we love.</em></>}
+            sub="Four collections, one philosophy — pieces built to be inherited."
+          />
+        </div>
         <div className="categories__grid">
-          {CATEGORIES.map((c) => (
-            <Link to="/collection" key={c.name} className="category-tile">
+          {CATEGORIES.map((c, i) => (
+            <Link
+              to="/collection"
+              key={c.name}
+              className="category-tile"
+              data-reveal
+              data-reveal-delay={i * 0.08}
+            >
               <img src={c.image} alt={c.name} loading="lazy" />
               <div className="category-tile__overlay">
                 <span className="category-tile__count">{c.count}</span>
@@ -125,19 +152,25 @@ export default function Home() {
 
       {/* ============ FEATURED PRODUCTS ============ */}
       <section className="collection">
-        <SectionHeader
-          eyebrow="The Collection"
-          title={<>Pieces worth <em>passing down.</em></>}
-          sub="A curated selection of our most-loved designs — available in your choice of hardwood and upholstery."
-        />
+        <div data-reveal>
+          <SectionHeader
+            eyebrow="The Collection"
+            title={<>Pieces worth <em>passing down.</em></>}
+            sub="A curated selection of our most-loved designs — available in your choice of hardwood and upholstery."
+          />
+        </div>
         {loading ? (
           <div className="loading-row">Loading collection…</div>
         ) : (
           <div className="grid">
-            {featured.map((p) => <ProductCard key={p.id} product={p} />)}
+            {featured.map((p, i) => (
+              <div key={p.id} data-reveal data-reveal-delay={i * 0.05}>
+                <ProductCard product={p} />
+              </div>
+            ))}
           </div>
         )}
-        <div className="collection__more">
+        <div className="collection__more" data-reveal>
           <Link to="/collection" className="btn btn--solid">View Full Collection</Link>
         </div>
       </section>
@@ -145,14 +178,22 @@ export default function Home() {
       {/* ============ FEATURED WORKS ============ */}
       {featuredWorks.length > 0 && (
         <section className="works-section">
-          <SectionHeader
-            eyebrow="Past Works"
-            title={<>Recent <em>commissions.</em></>}
-            sub="A glimpse at the spaces we've had the privilege to furnish."
-          />
+          <div data-reveal>
+            <SectionHeader
+              eyebrow="Past Works"
+              title={<>Recent <em>commissions.</em></>}
+              sub="A glimpse at the spaces we've had the privilege to furnish."
+            />
+          </div>
           <div className="works-grid">
-            {featuredWorks.map((w) => (
-              <Link to="/works" key={w.id} className="work-card">
+            {featuredWorks.map((w, i) => (
+              <Link
+                to="/works"
+                key={w.id}
+                className="work-card"
+                data-reveal
+                data-reveal-delay={i * 0.08}
+              >
                 <div className="work-card__img">
                   <img src={w.cover_image_url} alt={w.title} loading="lazy" />
                 </div>
@@ -164,7 +205,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="collection__more">
+          <div className="collection__more" data-reveal>
             <Link to="/works" className="btn btn--ghost">View All Works</Link>
           </div>
         </section>
@@ -173,7 +214,7 @@ export default function Home() {
       {/* ============ PROCESS ============ */}
       <section className="process">
         <div className="process__inner">
-          <div className="process__left">
+          <div className="process__left" data-reveal>
             <SectionHeader
               align="left"
               eyebrow="The Atelier"
@@ -188,8 +229,13 @@ export default function Home() {
             </a>
           </div>
           <div className="process__right">
-            {PROCESS.map((p) => (
-              <div className="process-step" key={p.step}>
+            {PROCESS.map((p, i) => (
+              <div
+                className="process-step"
+                key={p.step}
+                data-reveal
+                data-reveal-delay={i * 0.06}
+              >
                 <span className="process-step__num">{p.step}</span>
                 <div>
                   <h4>{p.title}</h4>
@@ -204,19 +250,26 @@ export default function Home() {
       {/* ============ STATS ============ */}
       <section className="stats-band">
         <div className="stats-band__inner">
-          <div><strong>40</strong><span>Years of craft</span></div>
-          <div><strong>12,000+</strong><span>Pieces delivered</span></div>
-          <div><strong>68</strong><span>Cities served</span></div>
-          <div><strong>120</strong><span>Master artisans</span></div>
+          <div data-reveal><strong>40</strong><span>Years of craft</span></div>
+          <div data-reveal data-reveal-delay="0.06"><strong>12,000+</strong><span>Pieces delivered</span></div>
+          <div data-reveal data-reveal-delay="0.12"><strong>68</strong><span>Cities served</span></div>
+          <div data-reveal data-reveal-delay="0.18"><strong>120</strong><span>Master artisans</span></div>
         </div>
       </section>
 
       {/* ============ TESTIMONIALS ============ */}
       <section className="testimonials">
-        <SectionHeader eyebrow="Voices" title={<>What our clients <em>say.</em></>} />
+        <div data-reveal>
+          <SectionHeader eyebrow="Voices" title={<>What our clients <em>say.</em></>} />
+        </div>
         <div className="testimonials__grid">
           {TESTIMONIALS.map((t, i) => (
-            <div className="testimonial" key={i}>
+            <div
+              className="testimonial"
+              key={i}
+              data-reveal
+              data-reveal-delay={i * 0.08}
+            >
               <div className="testimonial__quote">“</div>
               <p>{t.quote}</p>
               <div className="testimonial__by">
@@ -230,10 +283,17 @@ export default function Home() {
 
       {/* ============ JOURNAL ============ */}
       <section className="journal">
-        <SectionHeader eyebrow="The Journal" title={<>Stories from the <em>atelier.</em></>} />
+        <div data-reveal>
+          <SectionHeader eyebrow="The Journal" title={<>Stories from the <em>atelier.</em></>} />
+        </div>
         <div className="journal__grid">
           {JOURNAL.map((j, i) => (
-            <article className="journal-card" key={i}>
+            <article
+              className="journal-card"
+              key={i}
+              data-reveal
+              data-reveal-delay={i * 0.08}
+            >
               <div className="journal-card__img">
                 <img src={j.image} alt={j.title} loading="lazy" />
                 <span className="journal-card__cat">{j.category}</span>
@@ -252,7 +312,7 @@ export default function Home() {
 
       {/* ============ NEWSLETTER ============ */}
       <section className="newsletter">
-        <div className="newsletter__inner">
+        <div className="newsletter__inner" data-reveal>
           <div className="newsletter__copy">
             <div className="eyebrow">
               <span className="eyebrow__line" />

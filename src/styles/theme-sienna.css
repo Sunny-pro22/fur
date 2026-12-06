@@ -1,0 +1,95 @@
+/* ============================================================
+   KJL FURNITURES — "SIENNA & SMOKE" THEME OVERRIDE
+   Import AFTER the main stylesheet.
+   Overrides colours only; every class name is preserved so
+   admin pages / any page using the shared design tokens
+   continue to work unchanged.
+   ============================================================ */
+
+/* ---------- LIGHT ---------- */
+:root,
+[data-theme="light"] {
+  --bg:          #F6F1E9;
+  --bg-2:        #EFE8DC;
+  --bg-3:        #E7DFD0;
+  --bg-elev:     #FBF7F0;
+  --line:        rgba(28, 24, 20, 0.10);
+  --line-2:      rgba(184, 92, 52, 0.35);
+  --gold:        #B85C34;
+  --gold-2:      #D97A4E;
+  --gold-soft:   rgba(184, 92, 52, 0.08);
+  --ivory:       #1C1815;
+  --text:        #2A231D;
+  --muted:       #7A6E60;
+  --shadow:      0 20px 44px rgba(28, 24, 20, 0.10);
+  --shadow-soft: 0 6px 20px  rgba(28, 24, 20, 0.06);
+  --wa:          #25D366;
+  --canvas-bg:   radial-gradient(circle at 50% 40%, #FBF7F0, #EFE8DC 70%);
+  --on-gold:     #FFFFFF;
+}
+
+/* ---------- DARK ---------- */
+[data-theme="dark"] {
+  --bg:          #12100E;
+  --bg-2:        #1A1714;
+  --bg-3:        #221E19;
+  --bg-elev:     #262119;
+  --line:        rgba(255, 255, 255, 0.08);
+  --line-2:      rgba(217, 122, 78, 0.32);
+  --gold:        #D97A4E;
+  --gold-2:      #E9A57F;
+  --gold-soft:   rgba(217, 122, 78, 0.10);
+  --ivory:       #F2EADF;
+  --text:        #E5DCCE;
+  --muted:       #9A8E7E;
+  --shadow:      0 18px 40px rgba(0, 0, 0, 0.50);
+  --shadow-soft: 0 8px 24px  rgba(0, 0, 0, 0.32);
+  --wa:          #25D366;
+  --canvas-bg:   radial-gradient(circle at 50% 40%, #1A1714, #12100E 70%);
+  --on-gold:     #12100E;
+}
+
+/* ---------- HARDCODED ACCENT OVERRIDES ---------- */
+
+.hero__glow {
+  background: radial-gradient(circle, rgba(184, 92, 52, 0.10), transparent 65%);
+}
+[data-theme="dark"] .hero__glow {
+  background: radial-gradient(circle, rgba(217, 122, 78, 0.14), transparent 65%);
+}
+
+.btn--solid:hover {
+  box-shadow: 0 10px 24px rgba(184, 92, 52, 0.28);
+}
+[data-theme="dark"] .btn--solid:hover {
+  box-shadow: 0 10px 24px rgba(217, 122, 78, 0.32);
+}
+
+.newsletter__inner::before {
+  background: radial-gradient(circle, rgba(184, 92, 52, 0.08), transparent 60%);
+}
+[data-theme="dark"] .newsletter__inner::before {
+  background: radial-gradient(circle, rgba(217, 122, 78, 0.16), transparent 60%);
+}
+
+[data-theme="dark"] .about__badge {
+  box-shadow: 0 18px 44px rgba(217, 122, 78, 0.32);
+}
+
+.bespoke__inner .eyebrow        { color: #E9A57F; }
+.bespoke__inner .eyebrow__line  { background: #E9A57F; }
+[data-theme="dark"] .bespoke__inner .eyebrow       { color: var(--gold); }
+[data-theme="dark"] .bespoke__inner .eyebrow__line { background: var(--gold); }
+
+.bespoke h2 em                  { color: #E9A57F; }
+[data-theme="dark"] .bespoke h2 em { color: var(--gold); }
+
+[data-theme="dark"] .card__tag {
+  color: #E9A57F;
+  border-color: rgba(217, 122, 78, 0.40);
+}
+
+.category-tile__count { color: #E9A57F; }
+
+/* Warm the WhatsApp float shadow to match palette */
+.wa-float { box-shadow: 0 12px 32px rgba(37, 211, 102, 0.28); }

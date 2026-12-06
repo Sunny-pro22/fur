@@ -4,6 +4,10 @@ import WhatsAppIcon from './WhatsAppIcon.jsx';
 import { waLink } from '../data/config.js';
 import { useTheme } from '../context/ThemeContext.jsx';
 
+// 👇 IMPORT YOUR LOGO IMAGE HERE
+// Make sure your image is saved at: src/assets/logo.png
+import logo from '../../furlogo.png';
+
 const LINKS = [
   { label: 'Home',       to: '/' },
   { label: 'Collection', to: '/collection' },
@@ -29,14 +33,20 @@ export default function Navbar() {
   return (
     <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
       <div className="nav__inner">
+        
+        {/* BRAND / LOGO */}
         <Link to="/" className="nav__brand">
-          <span className="nav__brand-mark">K</span>
+          {/* Your custom logo image */}
+          <img src={logo} alt="KJL Furnitures" className="nav__brand-logo" />
+          
+          {/* Text next to logo. (Delete this span if your image already contains the text) */}
           <span className="nav__brand-text">
             KJL FURNITURES
             <small>EST. 1986</small>
           </span>
         </Link>
 
+        {/* NAVIGATION LINKS */}
         <nav className={`nav__links ${open ? 'nav__links--open' : ''}`}>
           {LINKS.map((l) => (
             <Link key={l.label} to={l.to} className={pathname === l.to ? 'is-active' : ''}>
@@ -45,6 +55,7 @@ export default function Navbar() {
           ))}
         </nav>
 
+        {/* ACTIONS (Theme, WhatsApp, Mobile Menu) */}
         <div className="nav__actions">
           <button
             className="theme-toggle"
@@ -76,6 +87,7 @@ export default function Navbar() {
             <span /><span /><span />
           </button>
         </div>
+        
       </div>
     </header>
   );

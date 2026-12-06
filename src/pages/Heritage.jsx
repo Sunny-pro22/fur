@@ -1,12 +1,14 @@
 import React from 'react';
 import SectionHeader from '../components/SectionHeader.jsx';
+import WhatsAppIcon from '../components/WhatsAppIcon.jsx';
+import { waLink } from '../data/config.js';
 
 const TIMELINE = [
-  { year: '1986', title: 'A workshop in Florence', text: 'Founded by Lorenzo Aurum with one bench, two chisels, and a stubborn belief in permanence.' },
-  { year: '1994', title: 'The first international order', text: 'A boutique hotel in Kyoto commissions 40 pieces. Word spreads.' },
-  { year: '2008', title: 'The first flagship', text: 'A showroom opens on Via dei Artigiani. It still stands today.' },
-  { year: '2015', title: 'Sustainable sourcing', text: 'Every hardwood now sourced from FSC-certified, single-estate forests.' },
-  { year: '2026', title: 'Four decades of craft', text: '12,000 pieces delivered to 68 countries. Not one outsourced, not one rushed.' },
+  { year: '1986', title: 'A workshop in Navi Mumbai', text: 'Founded by Rahul Maurya in Digha Gaon with one bench, two chisels, and a stubborn belief in permanence.' },
+  { year: '1994', title: 'The first international order', text: 'A boutique hotel in Dubai commissions 40 pieces. Word spreads across borders.' },
+  { year: '2008', title: 'The flagship atelier', text: 'Our primary showroom and workshop opens in Digha Gaon. It remains our headquarters today.' },
+  { year: '2015', title: 'Sustainable sourcing', text: 'Every hardwood now sourced exclusively from FSC-certified, single-estate forests.' },
+  { year: '2026', title: 'Four decades of craft', text: 'Over 12,000 pieces delivered. Not one outsourced, not one rushed.' },
 ];
 
 export default function Heritage() {
@@ -25,22 +27,39 @@ export default function Heritage() {
               One <em>obsession.</em>
             </h2>
             <p>
-              In 1986, in a small workshop outside Florence, our founder began with a
-              single conviction: that a piece of furniture should be built to be
-              inherited, not replaced. Four decades later, that conviction still
-              guides every cut, every joint, every finish.
+              In 1986, in a small workshop in Digha Gaon, Navi Mumbai, our founder 
+              Rahul Maurya began with a single conviction: that a piece of furniture 
+              should be built to be inherited, not replaced. Four decades later, that 
+              conviction still guides every cut, every joint, every finish.
             </p>
             <p>
-              Today, Maison Aurum ships to 68 countries — yet every piece is still
-              finished by a single craftsman who signs the underside of the frame
-              with their initials. That's our promise, stamped in wood.
+              Today, KJL Furnitures ships across the globe — yet every piece is still 
+              finished by a single craftsman who signs the underside of the frame with 
+              their initials. That's our promise, stamped in wood.
             </p>
 
             <div className="about__grid">
-              <div className="about__stat"><strong>1986</strong><span>Founded in Florence</span></div>
+              <div className="about__stat"><strong>1986</strong><span>Founded in Mumbai</span></div>
               <div className="about__stat"><strong>40+</strong><span>Years of mastery</span></div>
               <div className="about__stat"><strong>120</strong><span>Master craftsmen</span></div>
               <div className="about__stat"><strong>Lifetime</strong><span>Frame warranty</span></div>
+            </div>
+
+            {/* WhatsApp Contact Section */}
+            <div style={{ marginTop: '36px' }}>
+              <p style={{ marginBottom: '16px', fontSize: '0.95rem' }}>
+                <strong>Visit our atelier or speak directly with the owner:</strong><br />
+                Digha Gaon, Navi Mumbai, 400708<br />
+                Rahul Maurya: +91 98676 28828
+              </p>
+              <a 
+                href={waLink('Hi Rahul, I would like to discuss a bespoke piece with KJL Furnitures.')} 
+                target="_blank" 
+                rel="noreferrer" 
+                className="btn btn--solid btn--lg"
+              >
+                <WhatsAppIcon size={18} /> Chat with Rahul on WhatsApp
+              </a>
             </div>
           </div>
 
@@ -54,7 +73,7 @@ export default function Heritage() {
             <div className="about__badge">
               <span>SINCE</span>
               <strong>1986</strong>
-              <span>FLORENCE</span>
+              <span>MUMBAI</span>
             </div>
           </div>
         </div>

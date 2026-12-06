@@ -26,8 +26,9 @@ export default function Footer() {
         <div className="footer__cols">
           <div>
             <h4>KJL Furnitures</h4>
-            <p>Via dei Artigiani 12<br />50122 Firenze, Italia</p>
-            <p className="footer__muted">hello@kjlfurnitures.com</p>
+            <p>Digha Gaon Navi Mumbai<br />400708</p>
+            <p className="footer__muted">team@kjlfurnitures.com</p>
+            <p className="footer__muted">info@kjlfurnitures.com</p>
           </div>
           <div>
             <h4>Explore</h4>
