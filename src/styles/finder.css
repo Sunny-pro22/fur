@@ -1,0 +1,281 @@
+/* ============================================================================
+   ROOM & CORNER FURNITURE FINDER — Interactive 2D Space Discovery
+   ============================================================================ */
+
+.finder-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.finder-step {
+  padding: 16px 18px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.finder-step.is-active {
+  border-color: var(--walnut-800);
+  background-color: var(--walnut-800);
+  color: var(--bg-ivory);
+}
+
+.finder-step__num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+}
+
+.finder-step.is-active .finder-step__num {
+  color: var(--brass-soft);
+}
+
+.finder-step__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+
+/* Step 1: Room Picker Grid */
+.finder-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.finder-room-card {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background-color: var(--walnut-800);
+  text-align: left;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.finder-room-card:hover {
+  transform: translateY(-2px);
+}
+
+.finder-room-card.is-selected {
+  border-color: var(--brass);
+}
+
+.finder-room-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.finder-room-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(22, 16, 12, 0.88) 0%,
+    rgba(22, 16, 12, 0.25) 60%,
+    transparent 100%
+  );
+}
+
+.finder-room-card__body {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  color: var(--bg-ivory);
+  width: 100%;
+}
+
+.finder-room-card__body h3 {
+  color: var(--bg-ivory);
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.finder-room-card__body p {
+  font-size: 0.84rem;
+  color: rgba(247, 243, 236, 0.82);
+}
+
+/* Step 2: Interactive 2D Hotspot Stage + Zone Cards */
+.finder-stage-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.hotspot-stage {
+  border: 1px solid var(--line-strong);
+  background-color: var(--walnut-900);
+  overflow: hidden;
+}
+
+.hotspot-stage__canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.hotspot-stage__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background-color: rgba(252, 249, 244, 0.94);
+  color: var(--walnut-900);
+  border: 1.5px solid var(--walnut-800);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.hotspot-pin:hover,
+.hotspot-pin.is-active {
+  background-color: var(--walnut-800);
+  color: var(--bg-ivory);
+  border-color: var(--brass-soft);
+  transform: translate(-50%, -50%) scale(1.06);
+  z-index: 8;
+}
+
+.hotspot-pin__num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--brass);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.hotspot-stage__bar {
+  padding: 12px 16px;
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.zones-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.zone-card {
+  padding: 12px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.zone-card:hover {
+  border-color: var(--brass);
+  transform: translateY(-1px);
+}
+
+.zone-card.is-active {
+  background-color: var(--walnut-800);
+  color: var(--bg-ivory);
+  border-color: var(--walnut-800);
+}
+
+.zone-card__thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.zone-card__title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.zone-card__sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.zone-card.is-active .zone-card__sub {
+  color: rgba(247, 243, 236, 0.75);
+}
+
+/* Step 3: Matching Results Banner */
+.finder-results-head {
+  padding: 28px;
+  background-color: var(--bg-linen);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.finder-results-head h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1024px) {
+  .finder-rooms-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .finder-stage-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .finder-stepper,
+  .finder-rooms-grid,
+  .zones-list {
+    grid-template-columns: 1fr;
+  }
+  .hotspot-pin__label {
+    display: none;
+  }
+  .hotspot-pin {
+    padding: 3px;
+  }
+}

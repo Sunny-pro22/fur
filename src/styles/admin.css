@@ -1,0 +1,329 @@
+/* ============================================================================
+   ADMIN DASHBOARD — Walnut & Ivory Owner Control Center
+   ============================================================================ */
+
+.admin-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--bg-linen);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+}
+
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background-color: var(--bg-ivory);
+}
+
+.admin-sidebar {
+  background-color: var(--walnut-900);
+  color: var(--bg-ivory);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.admin-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-ivory);
+}
+
+.admin-sidebar__brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.admin-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(247, 243, 236, 0.8);
+  border-radius: var(--radius-xs);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.admin-nav-item:hover {
+  background-color: rgba(247, 243, 236, 0.08);
+  color: var(--bg-ivory);
+}
+
+.admin-nav-item.is-active {
+  background-color: var(--brass);
+  color: #fff;
+}
+
+.admin-sidebar__foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-ivory);
+  display: grid;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: rgba(247, 243, 236, 0.72);
+}
+
+.admin-workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-topbar {
+  height: 64px;
+  padding-inline: 28px;
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-mobile-toggle {
+  display: none;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+}
+
+.admin-content {
+  padding: clamp(20px, 3vw, 36px);
+  max-width: 1280px;
+  width: 100%;
+}
+
+.admin-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.admin-page-head h1 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.admin-page-head p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  padding: 20px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-card__label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kpi-card__value {
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  color: var(--walnut-900);
+  line-height: 1;
+}
+
+.kpi-card__link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brass-dark);
+  margin-top: 6px;
+}
+
+.admin-panel {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background-color: var(--bg-elevated);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 13px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background-color: var(--bg-linen);
+}
+
+.admin-thumb {
+  width: 56px;
+  height: 44px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.admin-dual-pane {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.media-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.media-card__img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-beige);
+}
+
+.media-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-card__body {
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.uploader-box {
+  padding: 16px;
+  border: 1px dashed var(--line-strong);
+  background-color: var(--bg-ivory);
+  display: grid;
+  gap: 12px;
+}
+
+.uploader-preview {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.hotspot-editor-canvas {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  cursor: crosshair;
+  overflow: hidden;
+  background-color: var(--walnut-900);
+}
+
+.hotspot-editor-canvas img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+@media (max-width: 1080px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .media-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-dual-pane {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    display: none;
+  }
+  .admin-sidebar.is-open {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 270px;
+    z-index: 120;
+  }
+  .admin-mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid,
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+}
