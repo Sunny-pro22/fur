@@ -533,6 +533,23 @@ create trigger trg_media_assets_touch
   before update on public.media_assets
   for each row execute function public.touch_updated_at();
 
+-- 11b. Social Media Links (Dynamic Profile Handles & Display Order)
+create table if not exists public.social_media_links (
+  id            uuid primary key default gen_random_uuid(),
+  platform      text unique not null check (platform in ('instagram', 'facebook', 'pinterest', 'linkedin', 'x', 'youtube')),
+  username      text,
+  profile_url   text check (profile_url is null or profile_url = '' or profile_url ~* '^https?://[^\s]+$'),
+  is_active     boolean not null default false,
+  display_order integer not null default 0 check (display_order >= 0),
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+
+drop trigger if exists trg_social_media_links_touch on public.social_media_links;
+create trigger trg_social_media_links_touch
+  before update on public.social_media_links
+  for each row execute function public.touch_updated_at();
+
 -- 12. Performance Indexes
 create index if not exists idx_rooms_sort on public.rooms (sort_order, is_published);
 create index if not exists idx_room_zones_room on public.room_zones (room_id, sort_order, is_published);
@@ -546,8 +563,9 @@ create index if not exists idx_project_images_project on public.project_images (
 create index if not exists idx_reviews_status on public.reviews (status, show_on_homepage, sort_order);
 create index if not exists idx_enquiries_status on public.enquiries (status, created_at desc);
 create index if not exists idx_media_assets_cat on public.media_assets (category, created_at desc);
+create index if not exists idx_social_media_links_active_order on public.social_media_links (is_active, display_order);
 
--- 13. Row Level Security across all 18 tables
+-- 13. Row Level Security across all 19 tables
 alter table public.admin_users           enable row level security;
 alter table public.business_settings     enable row level security;
 alter table public.homepage_sections     enable row level security;
@@ -566,6 +584,7 @@ alter table public.works                 enable row level security;
 alter table public.reviews               enable row level security;
 alter table public.enquiries             enable row level security;
 alter table public.media_assets          enable row level security;
+alter table public.social_media_links    enable row level security;
 
 -- admin_users
 drop policy if exists "admin_users_read_self_or_admin" on public.admin_users;
@@ -846,12 +865,26 @@ create policy "media_assets_admin_all"
   using (public.is_admin())
   with check (public.is_admin());
 
+-- social_media_links
+drop policy if exists "social_media_links_public_read" on public.social_media_links;
+create policy "social_media_links_public_read"
+  on public.social_media_links for select
+  to anon, authenticated
+  using (is_active = true and profile_url is not null and profile_url <> '');
+
+drop policy if exists "social_media_links_admin_all" on public.social_media_links;
+create policy "social_media_links_admin_all"
+  on public.social_media_links for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
 -- 14. Table Grants
 grant select on table public.business_settings, public.homepage_sections,
   public.furniture_categories, public.project_categories,
   public.rooms, public.room_zones, public.products, public.product_images,
   public.product_rooms, public.product_zones, public.projects, public.project_images,
-  public.works, public.reviews, public.media_assets
+  public.works, public.reviews, public.media_assets, public.social_media_links
   to anon;
 
 grant insert on table public.reviews, public.enquiries to anon;
@@ -861,7 +894,7 @@ grant select, insert, update, delete on table public.admin_users, public.busines
   public.rooms, public.room_zones, public.products, public.product_images,
   public.product_price_history, public.product_rooms, public.product_zones,
   public.projects, public.project_images, public.works, public.reviews,
-  public.enquiries, public.media_assets
+  public.enquiries, public.media_assets, public.social_media_links
   to authenticated;
 
 -- 15. Storage Buckets & Policies

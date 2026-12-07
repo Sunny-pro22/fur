@@ -40,6 +40,7 @@ import AdminProjectFormPage from './pages/admin/AdminProjectFormPage';
 import AdminReviewsPage from './pages/admin/AdminReviewsPage';
 import AdminMediaPage from './pages/admin/AdminMediaPage';
 import AdminEnquiriesPage from './pages/admin/AdminEnquiriesPage';
+import AdminSocialPage from './pages/admin/AdminSocialPage';
 import AdminSettingsPage from './pages/admin/AdminSettingsPage';
 
 function PublicLayout() {
@@ -107,6 +108,7 @@ export function AppRoutes() {
           <Route path="/admin/reviews" element={<AdminReviewsPage />} />
           <Route path="/admin/media" element={<AdminMediaPage />} />
           <Route path="/admin/enquiries" element={<AdminEnquiriesPage />} />
+          <Route path="/admin/social" element={<AdminSocialPage />} />
           <Route path="/admin/settings" element={<AdminSettingsPage />} />
         </Route>
 

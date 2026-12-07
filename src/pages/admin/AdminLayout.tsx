@@ -16,6 +16,7 @@ import {
   MessageSquareQuote,
   PlusCircle,
   Settings,
+  Share2,
   Tags,
   X,
 } from 'lucide-react';
@@ -33,6 +34,7 @@ const CORE_MANAGEMENT_LINKS = [
   { to: '/admin/projects', label: 'Project Management', icon: FolderKanban, end: true },
   { to: '/admin/projects/new', label: 'Add New Project', icon: FolderPlus, end: true },
   { to: '/admin/enquiries', label: 'Customer Enquiries', icon: Inbox, end: true },
+  { to: '/admin/social', label: 'Social Media Settings', icon: Share2, end: true },
   { to: '/admin/settings', label: 'Website Settings', icon: Settings, end: true },
 ];
 

@@ -9,6 +9,7 @@ import {
 } from '../data/defaults';
 import { optimizeImageFile } from '../utils/imageOptimizer';
 import { calculateDiscountPercent, slugify } from '../utils/format';
+import { isValidSocialUrl } from '../utils/social';
 import type {
   AdminUser,
   BusinessSettings,
@@ -31,6 +32,8 @@ import type {
   Room,
   RoomWithZones,
   RoomZone,
+  SocialMediaLink,
+  SocialPlatform,
 } from '../types/database';
 
 function isSchemaMissingError(err: { code?: string; message?: string } | null | undefined): boolean {
@@ -57,6 +60,7 @@ export interface SiteBootstrapResult {
   rooms: RoomWithZones[];
   furnitureCategories: FurnitureCategory[];
   projectCategories: ProjectCategory[];
+  socialLinks: SocialMediaLink[];
   schemaMissing: boolean;
   fromLiveDb: boolean;
 }
@@ -69,6 +73,7 @@ export async function fetchSiteBootstrap(includeAdminDisabled = false): Promise<
       rooms: DEFAULT_ROOMS,
       furnitureCategories: DEFAULT_FURNITURE_CATEGORIES,
       projectCategories: DEFAULT_PROJECT_CATEGORIES,
+      socialLinks: [],
       schemaMissing: false,
       fromLiveDb: false,
     };
@@ -107,7 +112,13 @@ export async function fetchSiteBootstrap(includeAdminDisabled = false): Promise<
     .order('sort_order', { ascending: true });
   if (!includeAdminDisabled) projCatQuery.eq('is_active', true);
 
-  const [settingsRes, sectionsRes, roomsRes, zonesRes, furnCatRes, projCatRes] =
+  const socialQuery = supabase
+    .from('social_media_links')
+    .select('*')
+    .order('display_order', { ascending: true });
+  if (!includeAdminDisabled) socialQuery.eq('is_active', true);
+
+  const [settingsRes, sectionsRes, roomsRes, zonesRes, furnCatRes, projCatRes, socialRes] =
     await Promise.all([
       settingsPromise,
       sectionsQuery,
@@ -115,6 +126,7 @@ export async function fetchSiteBootstrap(includeAdminDisabled = false): Promise<
       zonesQuery,
       furnCatQuery,
       projCatQuery,
+      socialQuery,
     ]);
 
   if (
@@ -205,12 +217,15 @@ export async function fetchSiteBootstrap(includeAdminDisabled = false): Promise<
         ? DEFAULT_PROJECT_CATEGORIES
         : [];
 
+  const socialLinks = (socialRes.data as SocialMediaLink[] | null) ?? [];
+
   return {
     settings,
     sections,
     rooms,
     furnitureCategories,
     projectCategories,
+    socialLinks,
     schemaMissing,
     fromLiveDb: !schemaMissing && Boolean(settingsRes.data || rawRooms.length || rawSections.length),
   };
@@ -1709,4 +1724,61 @@ export async function fetchDashboardMetrics(): Promise<DashboardMetrics> {
     pendingReviews: revs.filter((r) => r.status === 'pending').length,
     newEnquiries: enqs.filter((e) => e.status === 'new').length,
   };
+}
+
+// ============================================================================
+// Social Media Links (Dynamic Platform Profiles & Display Order)
+// ============================================================================
+
+export async function fetchSocialMediaLinks(includeInactive = true): Promise<SocialMediaLink[]> {
+  if (!isSupabaseConfigured || !supabase) return [];
+  let query = supabase
+    .from('social_media_links')
+    .select('*')
+    .order('display_order', { ascending: true });
+  if (!includeInactive) {
+    query = query.eq('is_active', true);
+  }
+  const { data, error } = await query;
+  if (error) {
+    if (isSchemaMissingError(error)) return [];
+    throw error;
+  }
+  return (data as SocialMediaLink[]) ?? [];
+}
+
+export async function saveSocialMediaLinks(
+  entries: SocialMediaLink[]
+): Promise<SocialMediaLink[]> {
+  const client = requireSupabase();
+  const payload = entries.map((item, idx) => {
+    const trimmedUrl = item.profile_url?.trim() || '';
+    if (trimmedUrl && !isValidSocialUrl(trimmedUrl)) {
+      throw new Error(
+        `Invalid URL for ${item.platform}. URLs must start with http:// or https://.`
+      );
+    }
+    return {
+      platform: item.platform,
+      username: item.username?.trim() || null,
+      profile_url: trimmedUrl || null,
+      is_active: Boolean(item.is_active && trimmedUrl),
+      display_order: Math.max(1, Number(item.display_order) || idx + 1),
+    };
+  });
+
+  const { data, error } = await client
+    .from('social_media_links')
+    .upsert(payload, { onConflict: 'platform' })
+    .select('*')
+    .order('display_order', { ascending: true });
+
+  if (error) throw error;
+  return (data as SocialMediaLink[]) ?? [];
+}
+
+export async function deleteSocialMediaLink(platform: SocialPlatform): Promise<void> {
+  const client = requireSupabase();
+  const { error } = await client.from('social_media_links').delete().eq('platform', platform);
+  if (error) throw error;
 }

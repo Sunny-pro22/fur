@@ -4,10 +4,11 @@ import { Bookmark, ChevronDown, Menu, X } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { useShortlist } from '../context/ShortlistContext';
 import { buildWhatsAppUrl } from '../utils/format';
+import SocialLinksBar from './SocialLinksBar';
 import WhatsAppIcon from './WhatsAppIcon';
 
 export default function Navbar() {
-  const { settings, rooms } = useSite();
+  const { settings, rooms, socialLinks } = useSite();
   const { items, setDrawerOpen } = useShortlist();
   const { pathname } = useLocation();
 
@@ -115,6 +116,12 @@ export default function Navbar() {
           </nav>
 
           <div className="site-header__actions">
+            <SocialLinksBar
+              links={socialLinks}
+              variant="header"
+              ariaLabel="Header social media links"
+            />
+
             <button
               type="button"
               className="saved-trigger"
@@ -226,6 +233,12 @@ export default function Navbar() {
               ))}
             </div>
           </div>
+
+          <SocialLinksBar
+            links={socialLinks}
+            variant="drawer"
+            ariaLabel="Mobile social media links"
+          />
 
           <a
             href={buildWhatsAppUrl(

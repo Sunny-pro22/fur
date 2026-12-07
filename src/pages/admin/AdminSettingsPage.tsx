@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useSite } from '../../context/SiteContext';
 import { fetchSiteBootstrap, saveBusinessSettings } from '../../lib/api';
 import type { BusinessSettings } from '../../types/database';
@@ -39,12 +40,6 @@ export default function AdminSettingsPage() {
   };
 
   if (loading || !form) return <p>Loading business settings…</p>;
-
-  const updateSocial = (key: string, value: string) => {
-    setForm((prev) =>
-      prev ? { ...prev, social_links: { ...(prev.social_links ?? {}), [key]: value } } : prev
-    );
-  };
 
   return (
     <form onSubmit={handleSubmit}>
@@ -208,44 +203,15 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="form-grid-2">
-          <div className="field">
-            <label className="field__label">Instagram URL</label>
-            <input
-              type="url"
-              className="input"
-              value={form.social_links?.instagram ?? ''}
-              onChange={(e) => updateSocial('instagram', e.target.value)}
-              placeholder="https://instagram.com/..."
-            />
-          </div>
-          <div className="field">
-            <label className="field__label">Pinterest URL</label>
-            <input
-              type="url"
-              className="input"
-              value={form.social_links?.pinterest ?? ''}
-              onChange={(e) => updateSocial('pinterest', e.target.value)}
-            />
-          </div>
-          <div className="field">
-            <label className="field__label">Facebook URL</label>
-            <input
-              type="url"
-              className="input"
-              value={form.social_links?.facebook ?? ''}
-              onChange={(e) => updateSocial('facebook', e.target.value)}
-            />
-          </div>
-          <div className="field">
-            <label className="field__label">YouTube URL</label>
-            <input
-              type="url"
-              className="input"
-              value={form.social_links?.youtube ?? ''}
-              onChange={(e) => updateSocial('youtube', e.target.value)}
-            />
-          </div>
+        <div className="notice-banner notice-banner--warning" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <span>
+            <strong>Social Media Profiles</strong> (Instagram, Facebook, Pinterest, LinkedIn, X,
+            YouTube) are managed in the dedicated Social Media Settings module with icons, ordering,
+            and visibility toggles.
+          </span>
+          <Link to="/admin/social" className="btn btn--outline btn--sm">
+            Open Social Media Settings →
+          </Link>
         </div>
 
         <div className="field">

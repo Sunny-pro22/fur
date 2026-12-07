@@ -14,6 +14,7 @@ import type {
   HomepageSection,
   ProjectCategory,
   RoomWithZones,
+  SocialMediaLink,
 } from '../types/database';
 
 interface SiteContextValue {
@@ -22,6 +23,7 @@ interface SiteContextValue {
   rooms: RoomWithZones[];
   furnitureCategories: FurnitureCategory[];
   projectCategories: ProjectCategory[];
+  socialLinks: SocialMediaLink[];
   loading: boolean;
   schemaMissing: boolean;
   fromLiveDb: boolean;
@@ -35,6 +37,7 @@ const SiteContext = createContext<SiteContextValue>({
   rooms: DEFAULT_ROOMS,
   furnitureCategories: DEFAULT_FURNITURE_CATEGORIES,
   projectCategories: DEFAULT_PROJECT_CATEGORIES,
+  socialLinks: [],
   loading: true,
   schemaMissing: false,
   fromLiveDb: false,
@@ -56,6 +59,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [projectCategories, setProjectCategories] = useState<ProjectCategory[]>(
     DEFAULT_PROJECT_CATEGORIES
   );
+  const [socialLinks, setSocialLinks] = useState<SocialMediaLink[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [schemaMissing, setSchemaMissing] = useState<boolean>(false);
   const [fromLiveDb, setFromLiveDb] = useState<boolean>(false);
@@ -69,6 +73,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       setRooms(data.rooms);
       setFurnitureCategories(data.furnitureCategories);
       setProjectCategories(data.projectCategories);
+      setSocialLinks(data.socialLinks);
       setSchemaMissing(data.schemaMissing);
       setFromLiveDb(data.fromLiveDb);
     } catch {
@@ -90,6 +95,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         rooms,
         furnitureCategories,
         projectCategories,
+        socialLinks,
         loading,
         schemaMissing,
         fromLiveDb,

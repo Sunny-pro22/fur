@@ -3,13 +3,16 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { useProducts } from '../hooks/useCatalog';
 import { buildWhatsAppUrl } from '../utils/format';
+import { getVisibleSocialLinks } from '../utils/social';
 import PageMeta from '../components/PageMeta';
 import EnquiryForm from '../components/EnquiryForm';
+import SocialLinksBar from '../components/SocialLinksBar';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 
 export default function ContactPage() {
-  const { settings } = useSite();
+  const { settings, socialLinks } = useSite();
   const { products } = useProducts(false);
+  const visibleSocial = getVisibleSocialLinks(socialLinks);
 
   return (
     <>
@@ -93,6 +96,22 @@ export default function ContactPage() {
                   </Link>
                 </div>
               </div>
+
+              {visibleSocial.length > 0 && (
+                <div className="info-box">
+                  <h3>Follow &amp; Connect</h3>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginBottom: 14 }}>
+                    Explore recent furniture craftsmanship, workshop highlights, and home
+                    installations across our official channels.
+                  </p>
+                  <SocialLinksBar
+                    links={socialLinks}
+                    variant="contact"
+                    showHandles
+                    ariaLabel="Contact social media profiles"
+                  />
+                </div>
+              )}
 
               <div className="info-box">
                 <h3>{settings.business_name}</h3>

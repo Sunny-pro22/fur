@@ -11,6 +11,18 @@ export type EnquiryStatus =
   | 'completed'
   | 'closed';
 export type AdminRole = 'owner' | 'admin' | 'editor';
+export type SocialPlatform = 'instagram' | 'facebook' | 'pinterest' | 'linkedin' | 'x' | 'youtube';
+
+export interface SocialMediaLink {
+  id?: string;
+  platform: SocialPlatform;
+  username: string | null;
+  profile_url: string | null;
+  is_active: boolean;
+  display_order: number;
+  created_at?: string;
+  updated_at?: string;
+}
 
 export interface SocialLinks {
   instagram?: string;

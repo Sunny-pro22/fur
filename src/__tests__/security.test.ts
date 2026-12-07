@@ -57,6 +57,7 @@ describe('Security, RLS, and Authenticity Invariants', () => {
       'reviews',
       'enquiries',
       'media_assets',
+      'social_media_links',
     ];
 
     for (const table of expectedTables) {
@@ -96,6 +97,25 @@ describe('Security, RLS, and Authenticity Invariants', () => {
       const text = readFileSync(f, 'utf8');
       for (const claim of forbiddenLegacyClaims) {
         expect(text).not.toContain(claim);
+      }
+    }
+  });
+
+  it('does not hardcode any KJL social media profile URLs in frontend source code', () => {
+    const srcFiles = collectFiles(join(ROOT, 'src')).filter((f) => !f.includes('__tests__'));
+    const hardcodedSocialSnippets = [
+      'instagram.com/kjl_furniture',
+      'facebook.com/share/1DCT9mPkXK',
+      'pin.it/1H6MfSnUd',
+      'linkedin.com/in/kajal-furniture',
+      'x.com/KajalFurniture7',
+      'youtube.com/@KajalFurniture',
+    ];
+
+    for (const f of srcFiles) {
+      const text = readFileSync(f, 'utf8');
+      for (const snippet of hardcodedSocialSnippets) {
+        expect(text).not.toContain(snippet);
       }
     }
   });

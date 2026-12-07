@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useSite } from '../context/SiteContext';
 import { buildWhatsAppUrl } from '../utils/format';
+import SocialLinksBar from './SocialLinksBar';
 import WhatsAppIcon from './WhatsAppIcon';
 
 export default function Footer() {
-  const { settings, rooms } = useSite();
-  const socialEntries = Object.entries(settings.social_links || {}).filter(
-    ([, url]) => typeof url === 'string' && url.trim().length > 0
-  );
+  const { settings, rooms, socialLinks } = useSite();
 
   return (
     <footer className="site-footer">
@@ -75,21 +73,13 @@ export default function Footer() {
                   {settings.opening_hours}
                 </span>
               )}
-              {socialEntries.length > 0 && (
-                <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 6 }}>
-                  {socialEntries.map(([network, url]) => (
-                    <a
-                      key={network}
-                      href={url}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ textTransform: 'capitalize', color: 'var(--brass-soft)' }}
-                    >
-                      {network}
-                    </a>
-                  ))}
-                </div>
-              )}
+              <div style={{ marginTop: 8 }}>
+                <SocialLinksBar
+                  links={socialLinks}
+                  variant="footer"
+                  ariaLabel="Footer social media links"
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -534,5 +534,15 @@ join p on p.slug = zlinks.prod_slug
 join z on z.room_slug = zlinks.room_slug and z.zone_slug = zlinks.zone_slug
 on conflict do nothing;
 
+-- 7. Official KJL Furniture Social Media Profiles (Idempotent)
+insert into public.social_media_links (platform, username, profile_url, is_active, display_order) values
+  ('instagram', '@kjl_furniture',  'https://www.instagram.com/kjl_furniture?cnvx=MWEyNHJjMmV6N2FwbQ==', true, 1),
+  ('facebook',  'KJL Furniture',   'https://www.facebook.com/share/1DCT9mPkXK/', true, 2),
+  ('pinterest', 'KJL Furniture',   'https://pin.it/1H6MfSnUd', true, 3),
+  ('linkedin',  'Kajal Furniture', 'https://www.linkedin.com/in/kajal-furniture-undefined-bb8637454?utm_source=share_via&utm_content=profile&utm_medium=member_android', true, 4),
+  ('x',         '@KajalFurniture7','https://x.com/KajalFurniture7', true, 5),
+  ('youtube',   '@KajalFurniture', 'https://www.youtube.com/@KajalFurniture', true, 6)
+on conflict (platform) do nothing;
+
 -- NOTE: Intentionally NO seeded fake completed projects or fake customer reviews.
 -- Add real customer projects & genuine approved reviews via /admin.

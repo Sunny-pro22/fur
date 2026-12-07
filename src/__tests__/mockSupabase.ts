@@ -30,6 +30,7 @@ export interface MockDbState {
   reviews: Row[];
   enquiries: Row[];
   media_assets: Row[];
+  social_media_links: Row[];
   storageObjects: Record<string, Record<string, Blob | File>>;
 }
 
@@ -95,6 +96,7 @@ export function createInitialMockState(): MockDbState {
     reviews: [],
     enquiries: [],
     media_assets: [],
+    social_media_links: [],
     storageObjects: {},
   };
 }
@@ -119,6 +121,14 @@ export function createMockSupabase(state: MockDbState) {
     if (table === 'homepage_sections') return rows.filter((r) => r.is_enabled === true);
     if (table === 'rooms') return rows.filter((r) => r.is_published === true);
     if (table === 'room_zones') return rows.filter((r) => r.is_published === true);
+    if (table === 'social_media_links') {
+      return rows.filter(
+        (r) =>
+          r.is_active === true &&
+          typeof r.profile_url === 'string' &&
+          r.profile_url.trim().length > 0
+      );
+    }
     if (table === 'enquiries') return []; // Public cannot SELECT enquiries
     if (table === 'product_price_history') return []; // Public cannot SELECT price history
     if (table === 'admin_users') return []; // Non-admin receives empty profile
@@ -165,6 +175,7 @@ export function createMockSupabase(state: MockDbState) {
       reviews: state.reviews,
       enquiries: state.enquiries,
       media_assets: state.media_assets,
+      social_media_links: state.social_media_links,
     };
     return tableMap[name] ?? [];
   };
@@ -179,6 +190,16 @@ export function createMockSupabase(state: MockDbState) {
       const val = item[col];
       if (typeof val === 'number' && val < 0) {
         return `CHECK constraint violation: ${col} must be >= 0`;
+      }
+    }
+    return null;
+  };
+
+  const validateSocialLinkConstraints = (item: Row): string | null => {
+    const raw = item.profile_url;
+    if (raw !== undefined && raw !== null && raw !== '') {
+      if (typeof raw !== 'string' || !/^https?:\/\/\S+$/i.test(raw.trim())) {
+        return 'CHECK constraint violation: profile_url must be a valid http(s) URL';
       }
     }
     return null;
@@ -243,6 +264,12 @@ export function createMockSupabase(state: MockDbState) {
             if (err) return { data: null, error: { message: err } };
           }
         }
+        if (table === 'social_media_links') {
+          for (const item of items) {
+            const err = validateSocialLinkConstraints(item);
+            if (err) return { data: null, error: { message: err } };
+          }
+        }
         const inserted: Row[] = items.map((item) => ({
           id: item.id ?? uid(),
           created_at: new Date().toISOString(),
@@ -260,6 +287,10 @@ export function createMockSupabase(state: MockDbState) {
         }
         if (table === 'products' && payload) {
           const err = validateProductConstraints(payload as Row);
+          if (err) return { data: null, error: { message: err } };
+        }
+        if (table === 'social_media_links' && payload) {
+          const err = validateSocialLinkConstraints(payload as Row);
           if (err) return { data: null, error: { message: err } };
         }
         const updatedRows: Row[] = [];
@@ -287,6 +318,10 @@ export function createMockSupabase(state: MockDbState) {
             const err = validateProductConstraints(item);
             if (err) return { data: null, error: { message: err } };
           }
+          if (table === 'social_media_links') {
+            const err = validateSocialLinkConstraints(item);
+            if (err) return { data: null, error: { message: err } };
+          }
           const keys = upsertConflictKey.split(',').map((k) => k.trim());
           const idx = next.findIndex((existing) =>
             keys.every((k) => existing[k] === item[k])
@@ -306,6 +341,17 @@ export function createMockSupabase(state: MockDbState) {
           }
         }
         setTable(table, next);
+        for (const o of [...orders].reverse()) {
+          upserted.sort((a, b) => {
+            const av = a[o.col];
+            const bv = b[o.col];
+            if (av === bv) return 0;
+            if (av === undefined || av === null) return 1;
+            if (bv === undefined || bv === null) return -1;
+            const cmp = av < bv ? -1 : 1;
+            return o.ascending ? cmp : -cmp;
+          });
+        }
         if (forceSingle) return { data: upserted[0], error: null };
         return { data: upserted, error: null };
       }
